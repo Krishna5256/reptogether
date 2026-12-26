@@ -1,69 +1,256 @@
-import Image from "next/image";
+
+"use client";
+
+import { useState, useEffect } from "react";
+import {
+  Dumbbell,
+  ArrowRight,
+  Users,
+  Sparkles,
+  Heart,
+  ArrowLeft,
+  CheckCircle2,
+} from "lucide-react";
+import Dashboard from "@/components/Dashboard";
 
 export default function Home() {
+  const [screen, setScreen] = useState("welcome");
+  const [name, setName] = useState("");
+  const [goal, setGoal] = useState("");
+  const [duration, setDuration] = useState(10);
+  useEffect(() => {
+  try {
+    const saved = localStorage.getItem("rep-profile");
+
+    if (saved) {
+      const profile = JSON.parse(saved);
+
+      setName(profile.name);
+      setGoal(profile.goal);
+      setDuration(profile.duration);
+      setScreen("home");
+    }
+  } catch {
+    localStorage.removeItem("rep-profile");
+  }
+}, []);
+
+function saveProfile() {
+  localStorage.setItem(
+    "rep-profile",
+    JSON.stringify({
+      name: name.trim(),
+      goal,
+      duration,
+    })
+  );
+
+  setScreen("home");
+}
+
+  const goals = [
+    "Build a fitness habit",
+    "Become more active",
+    "Improve my strength",
+    "Stay consistent with friends",
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="mobile-container p-6">
+
+      {/* Welcome Screen */}
+      {screen === "welcome" && (
+        <div className="flex min-h-[calc(100dvh-48px)] flex-col">
+
+          <header className="flex items-center gap-3">
+            <div className="rounded-xl bg-[#B7FF00] p-3">
+              <Dumbbell size={25} color="#101800" />
+            </div>
+
+            <h1 className="text-xl font-extrabold">
+              RepTogether
+            </h1>
+          </header>
+
+          <div className="flex flex-1 flex-col justify-center py-8">
+
+            <div className="relative mx-auto mb-10 flex h-56 w-56 items-center justify-center rounded-full border border-[#263C18] bg-[#101A10]">
+
+              <div className="absolute h-44 w-44 rounded-full border border-dashed border-[#3D551E]" />
+
+              <Dumbbell
+                size={105}
+                strokeWidth={1.7}
+                className="-rotate-12 text-[#B7FF00]"
+              />
+
+              <Sparkles
+                size={24}
+                className="absolute right-5 top-5 text-[#B7FF00]"
+              />
+            </div>
+
+            <p className="mb-3 text-xs font-bold tracking-widest text-[#B7FF00]">
+              YOUR FITNESS JOURNEY STARTS HERE
+            </p>
+
+            <h2 className="text-4xl font-extrabold leading-tight">
+              Small steps.
+              <br />
+              <span className="text-[#B7FF00]">
+                Stronger together.
+              </span>
+            </h2>
+
+            <p className="mt-4 text-sm leading-7 text-[#A4AEA5]">
+              Build healthy habits with friends, celebrate
+              small wins, and move forward at your own pace.
+            </p>
+
+            <div className="fitness-card mt-6 flex items-center gap-4">
+              <Users size={30} className="text-[#B7FF00]" />
+
+              <div>
+                <h3 className="font-bold">
+                  Better with friends
+                </h3>
+
+                <p className="mt-1 text-xs text-[#A4AEA5]">
+                  No pressure. Just progress.
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          <button
+            className="primary-button flex items-center justify-center gap-2"
+            onClick={() => setScreen("onboarding")}
+          >
+            Get Started
+            <ArrowRight size={20} />
+          </button>
+
+          <p className="mt-4 text-center text-xs text-[#A4AEA5]">
+            No sign-up required
           </p>
+
+          <p className="mt-3 text-center text-xs text-[#A4AEA5]">
+            Every rep moves you forward.
+          </p>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      )}
+
+      {/* Onboarding Screen */}
+      {screen === "onboarding" && (
+        <div>
+
+          <button
+            onClick={() => setScreen("welcome")}
+            className="mb-8 flex items-center gap-2 text-[#A4AEA5]"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            <ArrowLeft size={20} />
+            Back
+          </button>
+
+          <p className="text-xs font-bold tracking-widest text-[#B7FF00]">
+            LET&apos;S GET TO KNOW YOU
+          </p>
+
+          <h2 className="mt-3 text-3xl font-extrabold">
+            Your journey, your pace.
+          </h2>
+
+          <p className="mt-3 text-sm text-[#A4AEA5]">
+            Start small. We will grow together.
+          </p>
+
+          <div className="mt-8">
+
+            <label
+              htmlFor="name"
+              className="mb-3 block font-bold"
+            >
+              What should we call you?
+            </label>
+
+            <input
+              id="name"
+              className="input-field"
+              placeholder="Enter your name"
+              value={name}
+              maxLength={30}
+              onChange={(e) => setName(e.target.value)}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          </div>
+
+          <h3 className="mb-3 mt-8 font-bold">
+            What is your fitness goal?
+          </h3>
+
+          <div className="space-y-3">
+            {goals.map((item) => (
+              <button
+                key={item}
+                onClick={() => setGoal(item)}
+                className={`fitness-card flex w-full items-center justify-between text-left text-sm ${
+                  goal === item
+                    ? "!border-[#B7FF00] text-[#B7FF00]"
+                    : ""
+                }`}
+              >
+                {item}
+
+                {goal === item && (
+                  <CheckCircle2 size={20} />
+                )}
+              </button>
+            ))}
+          </div>
+
+          <h3 className="mb-3 mt-8 font-bold">
+            Daily workout time
+          </h3>
+
+          <div className="grid grid-cols-3 gap-3">
+            {[5, 10, 15].map((time) => (
+              <button
+                key={time}
+                onClick={() => setDuration(time)}
+                className={`rounded-xl border p-4 text-sm font-bold ${
+                  duration === time
+                    ? "border-[#B7FF00] bg-[#B7FF00] text-[#101800]"
+                    : "border-[#263126] bg-[#0E1410]"
+                }`}
+              >
+                {time} min
+              </button>
+            ))}
+          </div>
+
+          <button
+            disabled={!name.trim() || !goal}
+            onClick={saveProfile}
+            className="primary-button mt-8 flex items-center justify-center gap-2"
           >
-            Documentation
-          </a>
+            Start My Journey
+            <ArrowRight size={20} />
+          </button>
+
         </div>
-      </main>
-    </div>
+      )}
+
+      {/* Home Dashboard */}
+      {screen === "home" && (
+          <Dashboard
+            name={name.trim()}
+            goal={goal}
+            duration={duration}
+            onEdit={() => setScreen("onboarding")}
+          />
+        )}
+    </main>
   );
 }

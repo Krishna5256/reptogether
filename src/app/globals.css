@@ -1,26 +1,108 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050706;
+  --foreground: #F4F7F2;
+  --accent: #B7FF00;
+  --card: #0E1410;
+  --card-light: #151F16;
+  --secondary: #A4AEA5;
+  --glow: #101A10;
+  --border: rgba(255, 255, 255, 0.09);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-manrope), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mobile-container {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  position: relative;
+  background: radial-gradient(
+    ellipse at top,
+    #101A10 0%,
+    #050706 55%
+  );
+}
+
+.fitness-card {
+  background: linear-gradient(145deg, #0E1410, #151F16);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.primary-button {
+  width: 100%;
+  background: #B7FF00;
+  color: #101800;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 800;
+  border: none;
+}
+
+.secondary-button {
+  width: 100%;
+  background: transparent;
+  color: #F4F7F2;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.input-field {
+  width: 100%;
+  background: #0E1410;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  color: #F4F7F2;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: #B7FF00;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263126;
+  border-radius: 10px;
 }
