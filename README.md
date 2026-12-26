@@ -3,6 +3,12 @@
 
 ### Small steps. Stronger together.
 
+## Live Application
+
+https://reptogether.vercel.app/
+
+No installation or mandatory registration required.
+
 RepTogether is an AI-powered, mobile-first fitness application designed to help beginners build consistent fitness habits through personalized workout missions, supportive AI coaching, and shared progress with friends.
 
 ## Problem Statement
